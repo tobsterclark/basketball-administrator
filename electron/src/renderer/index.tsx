@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import App from './App';
+import DeprecatedOverlay from './DeprecatedOverlay';
 
-const container = document.getElementById('root') as HTMLElement;
-const root = createRoot(container);
-root.render(<App />);
+// App is deprecated: do not mount it (it would query the removed database).
+const overlayContainer = document.createElement('div');
+document.body.appendChild(overlayContainer);
+createRoot(overlayContainer).render(<DeprecatedOverlay />);
